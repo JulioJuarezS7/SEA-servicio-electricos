@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Servicios eléctricos, mantenimiento y automatización a domicilio en Arequipa. Solicita una cotización por WhatsApp.">
+  <meta name="theme-color" content="#10243d">
+  <title>Servicios Eléctricos y Automatización | Arequipa</title>
+  <style>
+    :root {
+      --navy:#10243d; --navy2:#183653; --blue:#2475a8;
+      --orange:#f28a28; --ink:#172536; --muted:#607080;
+      --light:#f3f6f9; --white:#fff; --green:#168653;
+      --radius:18px; --shadow:0 12px 35px rgba(16,36,61,.10);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);line-height:1.6;background:#fff}
+    a{color:inherit;text-decoration:none}
+    .container{width:min(1120px,92%);margin:auto}
+    header{background:rgba(16,36,61,.97);color:white;position:sticky;top:0;z-index:10}
+    .nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{font-weight:800;letter-spacing:.4px;font-size:1.05rem}
+    .brand span{color:var(--orange)}
+    nav{display:flex;gap:22px;align-items:center;font-size:.92rem}
+    nav a:hover{color:#ffc17d}
+    .nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:999px;font-weight:700}
+    .nav-cta{background:var(--orange);color:#172536}
+    .menu{display:none;background:none;border:0;color:white;font-size:1.6rem}
+    .hero{background:linear-gradient(115deg,rgba(9,26,46,.94),rgba(16,47,75,.82)),url('https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&fit=crop&w=1800&q=85') center/cover;color:white;padding:94px 0 88px}
+    .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
+    .eyebrow{color:#ffc17d;text-transform:uppercase;letter-spacing:1.8px;font-weight:700;font-size:.78rem}
+    h1{font-size:clamp(2.2rem,5vw,3.8rem);line-height:1.08;margin:14px 0 20px;max-width:760px}
+    .hero p{font-size:1.12rem;color:#e3ebf3;max-width:650px}
+    .btn-primary{background:var(--orange);color:#182a3d}
+    .btn-outline{border:1px solid rgba(255,255,255,.65);color:white}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+    .hero-note{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);padding:24px;border-radius:var(--radius);backdrop-filter:blur(8px)}
+    .hero-note strong{display:block;font-size:1.15rem;margin-bottom:8px}
+    .hero-note ul{padding-left:20px;margin:10px 0 0;color:#e3ebf3}
+    section{padding:76px 0}
+    .section-head{text-align:center;max-width:720px;margin:0 auto 38px}
+    .section-head .eyebrow{color:var(--blue)}
+    h2{font-size:clamp(1.8rem,3vw,2.5rem);line-height:1.15;margin:10px 0 12px;color:var(--navy)}
+    .section-head p{color:var(--muted);margin:0}
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .card{border:1px solid #e5ebf0;border-radius:var(--radius);overflow:hidden;background:white;box-shadow:var(--shadow)}
+    .card img{width:100%;height:190px;object-fit:cover;display:block}
+    .card-content{padding:22px}
+    .card h3{margin:0 0 8px;color:var(--navy);font-size:1.15rem}
+    .card p{color:var(--muted);margin:0}
+    .tag{display:inline-block;background:#fff0df;color:#92500f;font-weight:700;font-size:.75rem;padding:5px 10px;border-radius:999px;margin-bottom:12px}
+    .why{background:var(--light)}
+    .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+    .why-image{width:100%;height:390px;object-fit:cover;border-radius:var(--radius);box-shadow:var(--shadow)}
+    .checks{display:grid;gap:16px;margin-top:22px}
+    .check{display:flex;gap:12px;align-items:flex-start}
+    .check b{color:var(--navy);display:block}
+    .check-icon{width:30px;height:30px;flex:0 0 30px;border-radius:50%;background:#e1f3e9;color:var(--green);display:grid;place-items:center;font-weight:bold}
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .step{background:white;border:1px solid #e5ebf0;border-radius:var(--radius);padding:22px}
+    .step-num{font-size:1.7rem;font-weight:800;color:var(--orange)}
+    .step h3{font-size:1rem;margin:6px 0;color:var(--navy)}
+    .step p{font-size:.9rem;color:var(--muted);margin:0}
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .gallery img{width:100%;height:230px;object-fit:cover;border-radius:14px}
+    .contact{background:var(--navy);color:white}
+    .contact h2{color:white}
+    .contact .section-head p{color:#d0dce8}
+    .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;align-items:start}
+    .contact-info,.contact-form{background:white;color:var(--ink);padding:26px;border-radius:var(--radius)}
+    .contact-info h3,.contact-form h3{margin-top:0;color:var(--navy)}
+    .info-row{padding:12px 0;border-bottom:1px solid #edf0f3}
+    .info-row:last-child{border:0}
+    label{display:block;font-size:.9rem;font-weight:700;margin:12px 0 6px}
+    input,select,textarea{width:100%;padding:13px;border:1px solid #d5dde5;border-radius:10px;font:inherit;background:#fff}
+    textarea{min-height:110px;resize:vertical}
+    .submit{border:0;cursor:pointer;width:100%;margin-top:16px;background:var(--green);color:white;font:inherit}
+    .small{font-size:.82rem;color:var(--muted)}
+    footer{background:#0a192b;color:#cbd6e1;padding:28px 0;text-align:center;font-size:.88rem}
+    .float-wa{position:fixed;right:20px;bottom:20px;z-index:20;background:#20b965;color:white;border-radius:999px;padding:14px 18px;font-weight:800;box-shadow:0 8px 25px rgba(0,0,0,.2)}
+    @media(max-width:850px){
+      .hero-grid,.why-grid,.contact-grid{grid-template-columns:1fr}
+      .services{grid-template-columns:repeat(2,1fr)}
+      .steps{grid-template-columns:repeat(2,1fr)}
+      nav{display:none;position:absolute;top:72px;left:0;right:0;background:var(--navy);padding:18px 4%;flex-direction:column;align-items:flex-start}
+      nav.open{display:flex}.menu{display:block}.nav-cta{display:none}
+    }
+    @media(max-width:560px){
+      .hero{padding:70px 0}.services,.gallery{grid-template-columns:1fr}
+      .steps{grid-template-columns:1fr 1fr}section{padding:58px 0}
+      .gallery img{height:210px}.float-wa{right:12px;bottom:12px}
+    }
+  </style>
+</head>
+<body>
+  <!-- EDITA el nombre comercial y el número de WhatsApp en la sección CONFIGURACIÓN al final del archivo. -->
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#inicio">SEA Servicios Eléctricos y Automatización <span>●</span></a>
+      <button class="menu" aria-label="Abrir menú" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
+      <nav>
+        <a href="#inicio">Inicio</a><a href="#servicios">Servicios</a><a href="#nosotros">Nosotros</a>
+        <a href="#proyectos">Trabajos</a><a href="#contacto">Contacto</a>
+      </nav>
+      <a class="nav-cta" data-wa href="#">WhatsApp</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Atención a domicilio · Arequipa</div>
+          <h1>Soluciones eléctricas y automatización donde las necesitas.</h1>
+          <p>Instalación, reparación y mantenimiento eléctrico para hogares, negocios y empresas. Coordinamos la visita y atendemos tus necesidades en Arequipa.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" data-wa href="#">Solicitar atención por WhatsApp</a>
+            <a class="btn btn-outline" href="#servicios">Ver servicios</a>
+          </div>
+        </div>
+        <aside class="hero-note">
+          <strong>¿Necesitas un técnico?</strong>
+          Cuéntanos qué problema tienes o qué proyecto deseas realizar.
+          <ul><li>Atención coordinada a domicilio</li><li>Evaluación y cotización</li><li>Servicios eléctricos y automatización</li></ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="servicios">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">Qué hacemos</div><h2>Servicios para tu hogar o empresa</h2><p>Selecciona el servicio que necesitas y consúltanos disponibilidad y cobertura.</p></div>
+        <div class="services">
+          <article class="card"><img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=900&q=80" alt="Instalación eléctrica"><div class="card-content"><span class="tag">Electricidad</span><h3>Instalaciones eléctricas</h3><p>Instalaciones, ampliaciones, cableado, iluminación y adecuaciones eléctricas.</p></div></article>
+          <article class="card"><img src="https://images.unsplash.com/photo-1555963966-b7ae5404b6ed?auto=format&fit=crop&w=900&q=80" alt="Tablero eléctrico"><div class="card-content"><span class="tag">Diagnóstico</span><h3>Reparaciones eléctricas</h3><p>Revisión de fallas, tableros, interruptores, circuitos y solución de problemas.</p></div></article>
+          <article class="card"><img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&q=80" alt="Mantenimiento técnico"><div class="card-content"><span class="tag">Prevención</span><h3>Mantenimiento eléctrico</h3><p>Inspección, mantenimiento preventivo y correctivo de instalaciones y equipos.</p></div></article>
+          <article class="card"><img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=900&q=80" alt="Automatización industrial"><div class="card-content"><span class="tag">Control</span><h3>Automatización industrial</h3><p>Soluciones de control, sensores, tableros y automatización de procesos.</p></div></article>
+          <article class="card"><img src="https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=900&q=80" alt="Automatización residencial"><div class="card-content"><span class="tag">Hogar inteligente</span><h3>Automatización residencial</h3><p>Control inteligente de iluminación y otras soluciones para viviendas.</p></div></article>
+          <article class="card"><img src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=900&q=80" alt="Tableros de control"><div class="card-content"><span class="tag">Ingeniería</span><h3>Tableros eléctricos y de control</h3><p>Armado, revisión, instalación y adecuación de tableros según el proyecto.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="why" id="nosotros">
+      <div class="container why-grid">
+        <img class="why-image" src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=85" alt="Técnico realizando trabajo eléctrico">
+        <div><div class="eyebrow">Atención en Arequipa</div><h2>Coordinamos el servicio directamente contigo</h2>
+          <p>Nos contactas, nos explicas lo que necesitas y coordinamos una visita a tu domicilio, negocio o empresa, según la zona y disponibilidad.</p>
+          <div class="checks">
+            <div class="check"><span class="check-icon">✓</span><div><b>Atención a domicilio</b><span class="small">Servicio coordinado en Arequipa y alrededores.</span></div></div>
+            <div class="check"><span class="check-icon">✓</span><div><b>Comunicación directa</b><span class="small">Describe tu necesidad y envía fotos por WhatsApp.</span></div></div>
+            <div class="check"><span class="check-icon">✓</span><div><b>Cotización previa</b><span class="small">Consulta el alcance y costo antes de confirmar el trabajo.</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">Fácil y directo</div><h2>¿Cómo solicitar un servicio?</h2><p>Un proceso sencillo para coordinar la atención.</p></div>
+        <div class="steps">
+          <div class="step"><div class="step-num">01</div><h3>Contáctanos</h3><p>Escríbenos por WhatsApp o completa el formulario.</p></div>
+          <div class="step"><div class="step-num">02</div><h3>Cuéntanos qué necesitas</h3><p>Indica el servicio, distrito y detalles del trabajo.</p></div>
+          <div class="step"><div class="step-num">03</div><h3>Coordinamos la visita</h3><p>Confirmamos disponibilidad, evaluación y cotización.</p></div>
+          <div class="step"><div class="step-num">04</div><h3>Realizamos el servicio</h3><p>Se ejecuta el trabajo acordado en el lugar coordinado.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="proyectos" class="why">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">Nuestro trabajo</div><h2>Proyectos y trabajos realizados</h2><p>Reemplaza estas imágenes por fotografías reales de tus instalaciones y proyectos para mostrar tu experiencia.</p></div>
+        <div class="gallery">
+          <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=900&q=80" alt="Trabajo eléctrico 1">
+          <img src="https://images.unsplash.com/photo-1581092162384-8987c1d64718?auto=format&fit=crop&w=900&q=80" alt="Trabajo técnico 2">
+          <img src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=900&q=80" alt="Tablero de control">
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contacto">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">Contáctanos</div><h2>Solicita atención a domicilio</h2><p>Completa los datos y se abrirá WhatsApp con tu solicitud lista para enviar.</p></div>
+        <div class="contact-grid">
+          <div class="contact-info">
+            <h3>Información de contacto</h3>
+            <div class="info-row"><b>📍 Zona de atención</b><br>Arequipa, Perú y alrededores (coordinar cobertura).</div>
+            <div class="info-row"><b>📲 WhatsApp</b><br><span id="phone-display">Añade aquí tu número</span></div>
+            <div class="info-row"><b>🕒 Horario</b><br>Atención previa coordinación.</div>
+            <p class="small">No publiques una dirección particular si no atiendes en un local físico.</p>
+            <a class="btn btn-primary" data-wa href="#" style="margin-top:12px">Escribir por WhatsApp</a>
+          </div>
+          <form class="contact-form" id="service-form">
+            <h3>Cuéntanos qué necesitas</h3>
+            <label for="nombre">Nombre</label><input id="nombre" name="nombre" placeholder="Tu nombre" required>
+            <label for="telefono">Tu teléfono</label><input id="telefono" name="telefono" placeholder="Tu número de contacto">
+            <label for="servicio">Tipo de servicio</label>
+            <select id="servicio" name="servicio" required>
+              <option value="">Selecciona una opción</option><option>Instalación eléctrica</option><option>Reparación eléctrica</option><option>Mantenimiento</option><option>Automatización industrial</option><option>Automatización residencial</option><option>Tablero eléctrico o de control</option><option>Otro</option>
+            </select>
+            <label for="distrito">Distrito o zona</label><input id="distrito" name="distrito" placeholder="Ej. Cerro Colorado, Yanahuara..." required>
+            <label for="detalle">Describe brevemente el trabajo</label><textarea id="detalle" name="detalle" placeholder="Cuéntanos qué necesitas. Puedes enviar fotos directamente por WhatsApp."></textarea>
+            <button class="btn submit" type="submit">Enviar solicitud por WhatsApp</button>
+            <p class="small">El formulario no almacena datos: prepara un mensaje en WhatsApp para que tú lo envíes.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container">© <span id="year"></span> SEA Servicios Eléctricos y Automatización · Servicios eléctricos y automatización · Arequipa, Perú</div></footer>
+  <a class="float-wa" data-wa href="#" aria-label="Contactar por WhatsApp">☏ WhatsApp</a>
+
+  <script>
+    // ===== CONFIGURACIÓN: EDITA ESTOS DATOS =====
+    const BUSINESS_NAME = "SEA Servicios Eléctricos y Automatización";
+    // Escribe el número con código de país, solo números. Perú: 51 + número. Ejemplo ficticio: 51987654321
+    const WHATSAPP_NUMBER = "";
+    // ============================================
+
+    document.title = BUSINESS_NAME + " | Servicios eléctricos y automatización en Arequipa";
+    document.querySelectorAll(".brand").forEach(el => el.innerHTML = BUSINESS_NAME + ' <span>●</span>');
+    document.querySelector("footer .container").innerHTML =
+      "© " + new Date().getFullYear() + " " + BUSINESS_NAME + " · Servicios eléctricos y automatización · Arequipa, Perú";
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const validNumber = /^\d{10,15}$/.test(WHATSAPP_NUMBER);
+    const baseMessage = "Hola, deseo información sobre sus servicios eléctricos y de automatización a domicilio en Arequipa.";
+    document.querySelectorAll("[data-wa]").forEach(link => {
+      link.href = validNumber ? "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(baseMessage) : "#contacto";
+      link.addEventListener("click", function(e) {
+        if (!validNumber) {
+          e.preventDefault();
+          alert("Antes de publicar, edita WHATSAPP_NUMBER al final del archivo y coloca tu número con código de país.");
+          document.querySelector("#contacto").scrollIntoView({behavior:"smooth"});
+        }
+      });
+    });
+    document.getElementById("phone-display").textContent =
+      validNumber ? "+" + WHATSAPP_NUMBER : "Configura tu número de WhatsApp al final del archivo";
+
+    document.getElementById("service-form").addEventListener("submit", function(e) {
+      e.preventDefault();
+      if (!validNumber) {
+        alert("Primero configura tu número de WhatsApp al final del archivo.");
+        return;
+      }
+      const f = new FormData(this);
+      const msg = [
+        "Hola, deseo solicitar un servicio a domicilio.",
+        "Nombre: " + f.get("nombre"),
+        "Teléfono: " + (f.get("telefono") || "No indicado"),
+        "Servicio: " + f.get("servicio"),
+        "Distrito/zona: " + f.get("distrito"),
+        "Detalle: " + (f.get("detalle") || "No indicado")
+      ].join("\n");
+      window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg), "_blank");
+    });
+  </script>
+</body>
+</html>
